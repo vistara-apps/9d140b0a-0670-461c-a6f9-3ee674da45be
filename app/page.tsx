@@ -1,3 +1,5 @@
+'use client';
+
 import { Header } from '../components/Header';
 import { DepositInterface } from '../components/DepositInterface';
 
@@ -15,9 +17,9 @@ export default function Home() {
               Instantly Mint Tradable Receipts for Your Deposits on Base
             </p>
           </div>
-          
+
           <DepositInterface />
-          
+
           <div className="mt-8 text-center">
             <p className="text-sm text-muted">
               Deposit $10 and receive tradable ERC-20 receipt tokens
@@ -28,3 +30,6 @@ export default function Home() {
     </div>
   );
 }
+
+// Force dynamic rendering to avoid static generation issues with wagmi
+export const dynamic = 'force-dynamic';

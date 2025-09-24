@@ -1,15 +1,28 @@
 'use client';
 
-import { useState } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
+import { useState, useEffect } from 'react';
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
 
 export function ConnectWalletButton() {
   const [isLoading, setIsLoading] = useState(false);
-  const { address, isConnected } = useAccount();
-  const { connect, connectors } = useConnect();
-  const { disconnect } = useDisconnect();
-  const { context } = useMiniKit();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Only use wagmi hooks on client side
+  const { address, isConnected } = isClient ? useAccount() : { address: undefined, isConnected: false };
+  const { connect, connectors } = isClient ? useConnect() : { connect: () => {}, connectors: [] };
+  const { disconnect } = isClient ? useDisconnect() : { disconnect: () => {} };
+
+  if (!isClient) {
+    return (
+      <button className="btn-secondary" disabled>
+        Loading...
+      </button>
+    );
+  }
 
   const handleConnect = async () => {
     setIsLoading(true);

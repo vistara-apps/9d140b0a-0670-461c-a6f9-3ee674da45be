@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAccount } from 'wagmi';
 import { DepositForm } from './DepositForm';
 import { TokenDisplay } from './TokenDisplay';
@@ -13,10 +13,26 @@ export interface DepositData {
 }
 
 export function DepositInterface() {
-  const { isConnected } = useAccount();
+  const [isClient, setIsClient] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [depositData, setDepositData] = useState<DepositData | null>(null);
   const [receiptTokenBalance, setReceiptTokenBalance] = useState('0');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Only use wagmi hooks on client side
+  const { isConnected } = isClient ? useAccount() : { isConnected: false };
+
+  if (!isClient) {
+    return (
+      <div className="card text-center">
+        <h2 className="text-xl font-semibold mb-4">Loading...</h2>
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+      </div>
+    );
+  }
 
   const handleDepositSuccess = (data: DepositData) => {
     setDepositData(data);
