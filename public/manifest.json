@@ -1,0 +1,14 @@
+{
+  "name": "StreamStake",
+  "description": "StreamStake is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://9d140b0a-0670-461c-a6f9-3ee674da45be.vercel.app",
+  "properties": {
+    "app": {
+      "name": "StreamStake",
+      "description": "StreamStake is a Base Mini App built with Zara.",
+      "url": "https://9d140b0a-0670-461c-a6f9-3ee674da45be.vercel.app",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}
